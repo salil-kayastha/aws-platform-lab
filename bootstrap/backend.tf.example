@@ -1,0 +1,13 @@
+# After the first apply:
+#   cp backend.tf.example backend.tf
+#   (replace the bucket with `terraform output -raw state_bucket`)
+#   terraform init -migrate-state
+terraform {
+  backend "s3" {
+    bucket       = "platform-lab-tfstate-123456789012-ap-southeast-2"
+    key          = "bootstrap/terraform.tfstate"
+    region       = "ap-southeast-2"
+    encrypt      = true
+    use_lockfile = true
+  }
+}

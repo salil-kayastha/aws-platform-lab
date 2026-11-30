@@ -1,0 +1,9 @@
+# Copy to terraform.tfvars (git-ignored) and edit.
+project            = "platform-lab"
+region             = "ap-southeast-2"
+account_alias      = "" # e.g. "salil-platform-lab"
+alert_emails       = ["you@example.com"]
+monthly_budget_usd = 25
+
+# Set from Phase 4 onwards, e.g. "salil-kayastha/aws-platform-lab"
+github_repository = ""
