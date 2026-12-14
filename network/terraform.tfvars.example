@@ -1,0 +1,15 @@
+# Copy to terraform.tfvars (git-ignored) and edit.
+project  = "platform-lab"
+region   = "ap-southeast-2"
+vpc_cidr = "10.20.0.0/16"
+az_count = 2
+
+# none | single | per_az. "single" is ~US$1.40/day in Sydney; destroy after each session.
+nat_mode = "single"
+
+enable_interface_endpoints = false
+enable_flow_logs           = true
+flow_log_traffic_type      = "ALL"
+
+# Set true for the verification session, then false again.
+enable_test_instance = false

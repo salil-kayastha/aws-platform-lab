@@ -1,0 +1,5 @@
+# Shared by every stack except bootstrap. Copy to backend.hcl (git-ignored):
+#   cp backend.hcl.example backend.hcl
+#   terraform -chdir=bootstrap output -raw state_bucket   # paste below
+bucket = "platform-lab-tfstate-123456789012-ap-southeast-2"
+region = "ap-southeast-2"

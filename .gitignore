@@ -13,3 +13,4 @@ override.tf.json
 bootstrap/backend.tf
 .DS_Store
 .env
+backend.hcl

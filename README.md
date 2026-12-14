@@ -18,7 +18,7 @@ Home region: **ap-southeast-2 (Sydney)**.
 | # | Phase | Status | Docs |
 |---|---|---|---|
 | 0 | Account foundation: state bucket, budgets, guardrails, GitHub OIDC | 🚧 in progress | [runbook](docs/runbooks/phase-0-foundation.md) |
-| 1 | Network: VPC, subnets across 2 AZs, NAT, endpoints, flow logs | ⏳ | |
+| 1 | Network: VPC, subnets across 2 AZs, NAT, endpoints, flow logs | 🚧 in progress | [runbook](docs/runbooks/phase-1-network.md) · [ADR](docs/adr/0003-three-tier-vpc-and-nat-strategy.md) |
 | 2 | ECS Fargate service behind an ALB, autoscaling | ⏳ | |
 | 3 | RDS PostgreSQL Multi-AZ, Secrets Manager, failover & restore drills | ⏳ | |
 | 4 | CI/CD: GitHub Actions + OIDC, plan on PR, apply on merge, scanning | ⏳ | |
@@ -33,12 +33,14 @@ Home region: **ap-southeast-2 (Sydney)**.
 
 ```
 bootstrap/        Phase 0. Long-lived: state bucket, budgets, guardrails, OIDC
+network/          Phase 1. VPC, subnets, NAT, endpoints, flow logs (destroy after each session)
 docs/adr/         Architecture decision records
 docs/runbooks/    Step-by-step operating procedures
 ```
 
 Every later stack stores state in the bootstrap bucket under its own key
-(`network/terraform.tfstate`, `ecs/terraform.tfstate`, …).
+(`network/terraform.tfstate`, `ecs/terraform.tfstate`, …). The bucket name lives in a
+git-ignored `backend.hcl` (see `backend.hcl.example`), which `make plan` passes in.
 
 ## Cost rules
 
@@ -52,6 +54,7 @@ Every later stack stores state in the bootstrap bucket under its own key
 ```bash
 make help
 make validate STACK=bootstrap        # no AWS credentials needed
+make test STACK=network              # plan-only tests, mocked AWS provider
 
 # Local simulation (Docker + `pip install terraform-local`)
 make local-up && make local-apply
