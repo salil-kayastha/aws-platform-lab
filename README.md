@@ -47,7 +47,7 @@ git-ignored `backend.hcl` (see `backend.hcl.example`), which `make plan` passes 
 1. Budgets and anomaly alerts exist **before** anything else (Phase 0).
 2. Everything is Terraform, so every stack except `bootstrap` gets destroyed at the end of each session.
 3. Expensive pieces (NAT Gateway, EKS control plane, RDS Multi-AZ) run only during the session that needs them.
-4. Iterate on LocalStack where it emulates the service; use real AWS to verify.
+4. Free checks first (`terraform validate`, plan-only `terraform test` with a mocked provider), then short real-AWS sessions (ADR 0004).
 
 ## Quick start
 
@@ -55,9 +55,6 @@ git-ignored `backend.hcl` (see `backend.hcl.example`), which `make plan` passes 
 make help
 make validate STACK=bootstrap        # no AWS credentials needed
 make test STACK=network              # plan-only tests, mocked AWS provider
-
-# Local simulation (Docker + `pip install terraform-local`)
-make local-up && make local-apply
 
 # Real AWS: see docs/runbooks/phase-0-foundation.md
 ```

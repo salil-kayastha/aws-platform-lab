@@ -1,6 +1,6 @@
 # ADR 0002: Simulate on LocalStack, verify on short-lived real AWS
 
-- **Status:** Accepted
+- **Status:** Superseded by [ADR 0004](0004-mocked-tests-plus-short-lived-real-aws.md) (2026-12-14)
 - **Date:** 2026-11-30
 - **Phase:** 0
 

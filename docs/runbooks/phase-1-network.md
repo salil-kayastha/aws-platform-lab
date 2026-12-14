@@ -25,9 +25,6 @@ make validate STACK=network
 make test STACK=network          # mocked provider: CIDR plan, NAT modes, guards
 ```
 
-Optional, on LocalStack: `make local-up && make local-apply STACK=network`.
-This only proves the Terraform applies; LocalStack doesn't actually route packets.
-
 ## 3. Apply with the test instance on
 
 ```bash

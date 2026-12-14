@@ -37,13 +37,10 @@ IAM Identity Center, cost alerts, account-wide guardrails, and a remote Terrafor
 
 From here on, **never sign in as root** except for the few tasks that require it.
 
-## 3. Rehearse on LocalStack (optional, free)
+## 3. Check the code for free
 
 ```bash
-pip install terraform-local
-make local-up
-make local-apply          # creates the state bucket, OIDC provider and CI role locally
-make local-destroy && make local-down
+make validate STACK=bootstrap     # syntax and types; no AWS credentials needed
 ```
 
 ## 4. Apply bootstrap to real AWS

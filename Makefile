@@ -4,7 +4,7 @@ TF    := terraform -chdir=$(STACK)
 # Every stack except bootstrap uses a partial S3 backend; bucket/region come from backend.hcl.
 BACKEND_CONFIG := $(if $(filter-out bootstrap,$(STACK)),-backend-config=../backend.hcl)
 
-.PHONY: help fmt validate test plan apply destroy local-up local-down local-apply local-destroy
+.PHONY: help fmt validate test plan apply destroy
 
 help: ## Show targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -26,18 +26,3 @@ apply: ## Apply the saved plan
 
 destroy: ## Destroy a stack (never run on bootstrap unless you mean it)
 	$(TF) destroy
-
-# --- LocalStack (free, local AWS emulator) ---------------------------------
-# Needs Docker and `pip install terraform-local` (provides `tflocal`).
-
-local-up: ## Start LocalStack
-	docker compose -f docker-compose.localstack.yml up -d
-
-local-down: ## Stop LocalStack (state is discarded)
-	docker compose -f docker-compose.localstack.yml down
-
-local-apply: ## Apply a stack against LocalStack (STACK=network)
-	cd $(STACK) && tflocal init -backend=false -input=false && tflocal apply -var-file=localstack.tfvars -auto-approve
-
-local-destroy: ## Destroy a stack on LocalStack
-	cd $(STACK) && tflocal destroy -var-file=localstack.tfvars -auto-approve

@@ -44,7 +44,7 @@ variable "anomaly_threshold_usd" {
 }
 
 variable "enable_billing_resources" {
-  description = "Create Budgets and Cost Anomaly Detection. Set false on LocalStack, which doesn't emulate them."
+  description = "Create Budgets and Cost Anomaly Detection. Only turn off if billing is managed elsewhere (e.g. an AWS Organization)."
   type        = bool
   default     = true
 }
@@ -62,7 +62,7 @@ variable "github_repository" {
 }
 
 variable "state_bucket_force_destroy" {
-  description = "Allow destroying the state bucket even if it holds objects. Keep false outside LocalStack."
+  description = "Allow destroying the state bucket even if it holds objects. Keep false; set true only to retire the lab."
   type        = bool
   default     = false
 }
